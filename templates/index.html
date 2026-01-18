@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Gift Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div style="max-width: 600px; margin: auto; padding: 20px; font-family: sans-serif;">
+        <h2>AI-Based Gift Recommendation System 🎁</h2>
+
+        <form method="POST">
+            <div style="margin-bottom: 10px;">
+                Occasion: <br><input name="occasion" required placeholder="e.g. Birthday">
+            </div>
+            <div style="margin-bottom: 10px;">
+                Gender: <br><input name="gender" required placeholder="e.g. Male, Female, Any">
+            </div>
+            <div style="margin-bottom: 10px;">
+                Age Group: <br><input name="age" required placeholder="e.g. Teen, Adult">
+            </div>
+            <div style="margin-bottom: 10px;">
+                Interest: <br><input name="interest" required placeholder="e.g. Gaming, Technology">
+            </div>
+            <div style="margin-bottom: 10px;">
+                Budget: <br><input name="budget" required placeholder="e.g. Low, Medium, High">
+            </div>
+
+            <button type="submit" style="padding: 10px 20px; cursor: pointer;">Recommend Gifts</button>
+        </form>
+
+        {% if recommendations %}
+            <h3>Recommended Gifts</h3>
+            <div class="gift-container">
+                {% for gift in recommendations %}
+                    <div class="gift-card">
+                        <img src="{{ gift.image }}" alt="{{ gift.name }}">
+                        <div class="gift-info">
+                            <h4>{{ gift.name }}</h4>
+                            <a href="{{ gift.link }}" target="_blank" class="buy-button">Buy Now</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

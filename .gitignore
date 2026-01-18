@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Model Files (Optional: keep if you want the model ready-to-use, ignore if you want users to train it)
+# model/*.pkl
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+app_log.txt
+*.log
